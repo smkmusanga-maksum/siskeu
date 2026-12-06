@@ -1,0 +1,6 @@
+{
+  "name": "Siskeu Sekolah — Sistem Keuangan & Tagihan Siswa",
+  "description": "Sistem Informasi Manajemen Keuangan & Tagihan Siswa Terpadu dengan RBAC dinamis, isolasi multi-kampus, import Excel massal, serta ekspor PDF, Excel, dan Word resmi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

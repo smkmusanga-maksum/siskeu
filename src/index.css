@@ -1,0 +1,421 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: #0f172a;
+    background-color: #f8fafc;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body.printing-receipt * {
+    visibility: hidden !important;
+  }
+  body.printing-receipt #receipt-print-sheet,
+  body.printing-receipt #receipt-print-sheet * {
+    visibility: visible !important;
+  }
+  body.printing-receipt #receipt-print-sheet {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 12mm !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+}
+
+/* Interactive Lamp Login Screen */
+.lamp-auth-screen {
+  background-color: #050a0e;
+  color: #f8fafc;
+  transition: background-color 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lamp-auth-screen.lamp-on {
+  background-color: #0c1922;
+  background-image: radial-gradient(
+    circle at 28% 45%,
+    rgba(34, 211, 238, 0.14) 0%,
+    rgba(12, 25, 34, 0.95) 55%,
+    #060d13 100%
+  );
+}
+
+.lamp-ambient-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  background: radial-gradient(600px circle at 30% 45%, rgba(56, 189, 248, 0.08), transparent 70%);
+  z-index: 0;
+}
+
+.lamp-auth-screen.lamp-on .lamp-ambient-glow {
+  opacity: 1;
+}
+
+.lamp-container {
+  position: relative;
+  width: 300px;
+  height: 430px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  user-select: none;
+  z-index: 10;
+}
+
+.lamp-light-cone {
+  position: absolute;
+  top: 98px;
+  left: 50%;
+  transform: translateX(-50%) scaleY(0.92);
+  transform-origin: top center;
+  width: 340px;
+  height: 315px;
+  background: linear-gradient(
+    180deg,
+    rgba(56, 189, 248, 0.42) 0%,
+    rgba(34, 211, 238, 0.18) 45%,
+    rgba(34, 211, 238, 0.03) 85%,
+    transparent 100%
+  );
+  clip-path: polygon(35% 0%, 65% 0%, 100% 100%, 0% 100%);
+  filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1), transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+
+.lamp-auth-screen.lamp-on .lamp-light-cone {
+  opacity: 1;
+  transform: translateX(-50%) scaleY(1);
+}
+
+.lamp-shade {
+  position: absolute;
+  top: 32px;
+  width: 158px;
+  height: 72px;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  border-radius: 85px 85px 14px 14px;
+  box-shadow: inset 0 3px 6px rgba(255, 255, 255, 0.08), 0 10px 25px rgba(0, 0, 0, 0.8);
+  z-index: 5;
+  transition: all 0.5s ease;
+}
+
+.lamp-auth-screen.lamp-on .lamp-shade {
+  background: linear-gradient(180deg, #273549 0%, #131f31 85%, #1e3a52 100%);
+  box-shadow:
+    inset 0 4px 10px rgba(148, 163, 184, 0.2),
+    inset 0 -3px 10px rgba(56, 189, 248, 0.45),
+    0 12px 28px rgba(0, 0, 0, 0.65);
+}
+
+.lamp-bulb {
+  position: absolute;
+  top: 94px;
+  width: 48px;
+  height: 22px;
+  background: #1e293b;
+  border-radius: 0 0 24px 24px;
+  z-index: 4;
+  transition: all 0.4s ease;
+}
+
+.lamp-auth-screen.lamp-on .lamp-bulb {
+  background: #e0f2fe;
+  box-shadow:
+    0 0 20px 6px rgba(56, 189, 248, 0.9),
+    0 0 50px 18px rgba(34, 211, 238, 0.55);
+}
+
+.lamp-stand {
+  position: relative;
+  width: 10px;
+  height: 315px;
+  background: linear-gradient(90deg, #0f172a 0%, #1e293b 50%, #090d16 100%);
+  border-radius: 4px;
+  z-index: 3;
+  transition: background 0.5s ease;
+}
+
+.lamp-auth-screen.lamp-on .lamp-stand {
+  background: linear-gradient(90deg, #162436 0%, #334c66 50%, #101b29 100%);
+}
+
+.lamp-base {
+  width: 112px;
+  height: 14px;
+  background: linear-gradient(180deg, #1e293b 0%, #090d16 100%);
+  border-radius: 12px 12px 4px 4px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.9);
+  z-index: 3;
+  transition: all 0.5s ease;
+}
+
+.lamp-auth-screen.lamp-on .lamp-base {
+  background: linear-gradient(180deg, #2b4159 0%, #111c2b 100%);
+  box-shadow: 0 6px 20px rgba(34, 211, 238, 0.15);
+}
+
+.lamp-cord-wrapper {
+  position: absolute;
+  top: 98px;
+  right: 82px;
+  width: 56px;
+  height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: grab;
+  z-index: 15;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lamp-cord-wrapper:active,
+.lamp-cord-wrapper.is-dragging {
+  cursor: grabbing;
+}
+
+.lamp-cord-line {
+  width: 2.5px;
+  background: linear-gradient(180deg, #475569, #94a3b8);
+  border-radius: 2px;
+  transform-origin: top center;
+  transition: height 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.4s ease;
+  pointer-events: none;
+}
+
+.lamp-cord-wrapper.is-dragging .lamp-cord-line {
+  transition: background 0.4s ease;
+}
+
+.lamp-auth-screen.lamp-on .lamp-cord-line {
+  background: linear-gradient(180deg, #7dd3fc, #e0f2fe);
+}
+
+.lamp-cord-handle {
+  width: 15px;
+  height: 25px;
+  margin-top: -1px;
+  background: #334155;
+  border: 1.5px solid #475569;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+  transition: transform 0.2s ease, background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  position: relative;
+}
+
+.lamp-cord-handle::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+}
+
+@keyframes lampPulseHint {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.35);
+    border-color: #475569;
+  }
+  50% {
+    box-shadow: 0 0 12px 3px rgba(56, 189, 248, 0.6);
+    border-color: #38bdf8;
+  }
+}
+
+.lamp-auth-screen:not(.lamp-on) .lamp-cord-handle {
+  animation: lampPulseHint 2.4s infinite ease-in-out;
+}
+
+.lamp-auth-screen.lamp-on .lamp-cord-handle {
+  background: #38bdf8;
+  border-color: #bae6fd;
+  box-shadow: 0 0 14px 3px rgba(56, 189, 248, 0.85), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+.lamp-cord-wrapper:hover .lamp-cord-handle,
+.lamp-cord-wrapper.is-dragging .lamp-cord-handle {
+  transform: scale(1.12);
+  border-color: #7dd3fc;
+}
+
+.lamp-pull-hint {
+  position: absolute;
+  top: 178px;
+  right: -18px;
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.lamp-auth-screen.lamp-on .lamp-pull-hint {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.lamp-login-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(17, 27, 38, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 20px;
+  padding: 36px 32px;
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.75),
+    0 0 35px rgba(34, 211, 238, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(18px) scale(0.97);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.6s ease;
+  z-index: 10;
+}
+
+.lamp-auth-screen.lamp-on .lamp-login-card {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.lamp-btn-signin {
+  background: linear-gradient(90deg, #22d3ee 0%, #38bdf8 50%, #60a5fa 100%);
+  box-shadow: 0 6px 20px rgba(34, 211, 238, 0.3);
+  transition: all 0.25s ease;
+}
+
+.lamp-btn-signin:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 25px rgba(56, 189, 248, 0.45);
+  filter: brightness(1.06);
+}
+
+.lamp-btn-signin:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+
+@keyframes lampLogoDrop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, var(--logo-drop-start, -255px)) scale(0.32);
+  }
+  58% {
+    opacity: 1;
+    transform: translate(-50%, 10px) scale(1.04);
+  }
+  78% {
+    transform: translate(-50%, -4px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.lamp-school-brand {
+  --logo-drop-start: -255px;
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, var(--logo-drop-start)) scale(0.32);
+  pointer-events: none;
+  transition:
+    opacity 0.28s ease,
+    transform 0.35s ease,
+    visibility 0.35s ease;
+  z-index: 6;
+}
+
+.lamp-auth-screen.lamp-on .lamp-school-brand {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) scale(1);
+  animation: lampLogoDrop 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.lamp-school-logo-frame {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: rgba(11, 20, 32, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.72),
+    0 0 26px rgba(34, 211, 238, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .lamp-container {
+    height: 310px;
+    transform: scale(0.84);
+    margin-bottom: -15px;
+  }
+  .lamp-school-brand {
+    --logo-drop-start: -185px;
+    bottom: 22px;
+  }
+  .lamp-login-card {
+    padding: 28px 22px;
+  }
+}
